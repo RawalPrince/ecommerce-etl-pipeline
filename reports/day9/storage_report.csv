@@ -1,0 +1,45 @@
+schema_name,relation_name,relation_type,heap_bytes,index_bytes,total_bytes,total_size
+staging,geolocation,TABLE,70836224,0,70885376,68 MB
+warehouse,fact_sales,TABLE,15917056,21053440,37003264,35 MB
+warehouse,fact_reviews,TABLE,17965056,15417344,33423360,32 MB
+warehouse,dim_customer,TABLE,13516800,17694720,31244288,30 MB
+incremental,fact_orders,TABLE,17317888,13639680,30990336,30 MB
+warehouse,fact_orders,TABLE,15663104,14409728,30105600,29 MB
+warehouse,fact_payments,TABLE,12165120,17424384,29622272,28 MB
+staging,reviews,TABLE,14753792,12197888,26992640,26 MB
+staging,order_items,TABLE,18833408,6668288,25534464,24 MB
+incremental,dim_customer,TABLE,15138816,10108928,25280512,24 MB
+staging,orders,TABLE,14819328,7864320,22716416,22 MB
+performance,fact_sales_unpartitioned,TABLE,15917056,5144576,21086208,20 MB
+staging,customers,TABLE,11878400,7856128,19767296,19 MB
+staging,payments,TABLE,9674752,8093696,17801216,17 MB
+performance,fact_sales_2018,TABLE,8675328,2859008,11558912,11 MB
+performance,fact_sales_2017,TABLE,7184384,2392064,9601024,9376 kB
+warehouse,dim_product,TABLE,4481024,3358720,7872512,7688 kB
+staging,products,TABLE,3743744,2605056,6381568,6232 kB
+performance,mv_product_sales,MATERIALIZED VIEW,3923968,761856,4702208,4592 kB
+warehouse,dim_geolocation,TABLE,1507328,884736,2424832,2368 kB
+incremental,dim_geolocation,TABLE,1507328,884736,2424832,2368 kB
+warehouse,dim_seller,TABLE,319488,352256,704512,688 kB
+staging,sellers,TABLE,270336,262144,565248,552 kB
+incremental,source_changes,TABLE,180224,106496,319488,312 kB
+incremental,dim_date,TABLE,98304,81920,212992,208 kB
+warehouse,dim_date,TABLE,98304,81920,212992,208 kB
+performance,fact_sales_2016,TABLE,57344,40960,122880,120 kB
+performance,mv_daily_sales,MATERIALIZED VIEW,57344,32768,106496,104 kB
+audit,data_quality_logs,TABLE,24576,32768,90112,88 kB
+audit,orchestration_quality,TABLE,16384,32768,81920,80 kB
+incremental,reliability_events,TABLE,8192,49152,65536,64 kB
+audit,task_runs,TABLE,8192,49152,65536,64 kB
+audit,orchestration_runs,TABLE,8192,32768,49152,48 kB
+audit,pipeline_runs,TABLE,8192,32768,49152,48 kB
+incremental,quarantine,TABLE,8192,32768,49152,48 kB
+audit,error_logs,TABLE,8192,32768,49152,48 kB
+incremental,event_outcomes,TABLE,8192,16384,32768,32 kB
+incremental,entity_versions,TABLE,8192,16384,32768,32 kB
+incremental,reliability_metrics,TABLE,8192,16384,24576,24 kB
+incremental,watermarks,TABLE,8192,16384,24576,24 kB
+staging,category_translation,TABLE,8192,16384,24576,24 kB
+incremental,batch_metrics,TABLE,8192,16384,24576,24 kB
+performance,fact_sales_default,TABLE,0,8192,8192,8192 bytes
+performance,fact_sales_partitioned,PARTITIONED TABLE,0,0,0,0 bytes

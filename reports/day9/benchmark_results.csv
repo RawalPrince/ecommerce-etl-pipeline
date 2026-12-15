@@ -1,0 +1,13 @@
+benchmark,category,before_ms,after_ms,improvement_percent,speedup,before_min_ms,before_max_ms,after_min_ms,after_max_ms,before_shared_hit_blocks,after_shared_hit_blocks,before_shared_read_blocks,after_shared_read_blocks,before_plan,after_plan,equivalent_results
+customer_orders,INDEX,6.153,0.005,99.92,1230.6,5.709,6.606,0.004,0.006,1912,4,0,0,"Sort, Seq Scan","Sort, Index Scan",True
+canceled_orders,INDEX,0.054,0.054,0.0,1.0,0.054,0.056,0.054,0.056,4,4,0,0,"Aggregate, Index Only Scan","Aggregate, Index Only Scan",True
+product_sales,INDEX,0.169,0.069,59.17,2.45,0.167,0.191,0.069,0.071,393,7,0,0,"Aggregate, Bitmap Heap Scan, Bitmap Index Scan","Aggregate, Index Only Scan",True
+customer_payments,INDEX,0.004,0.005,-25.0,0.8,0.004,0.005,0.004,0.005,3,4,0,0,"Aggregate, Index Scan","Aggregate, Index Only Scan",True
+correlated_subquery_vs_join,QUERY_REWRITE,9.925,4.552,54.14,2.18,9.89,10.105,4.526,4.575,30033,85,0,0,"Index Only Scan, Aggregate, Index Only Scan","Merge Join, Index Only Scan, Aggregate, Index Only Scan",True
+cte_materialization,QUERY_REWRITE,28.81,0.097,99.66,297.01,26.018,38.539,0.096,0.106,1943,285,0,0,"Aggregate, Seq Scan, CTE Scan","Aggregate, Bitmap Heap Scan, Bitmap Index Scan",True
+window_vs_group_by,QUERY_REWRITE,62.037,18.441,70.27,3.36,57.967,71.083,18.359,18.88,94043,1943,0,0,"Aggregate, WindowAgg, Index Scan","Aggregate, Seq Scan",True
+daily_sales_materialized_view,MATERIALIZED_VIEW,183.373,0.031,99.98,5915.26,181.764,186.422,0.031,0.032,94043,7,0,0,"Aggregate, Index Scan",Seq Scan,True
+product_sales_materialized_view,MATERIALIZED_VIEW,67.883,1.588,97.66,42.75,67.313,69.306,1.582,1.621,102715,479,0,0,"Aggregate, Merge Join, Index Scan, Index Scan",Seq Scan,True
+partition_single_year,PARTITIONING,12.26,8.431,31.23,1.45,12.234,12.3,8.386,8.573,1943,1059,0,0,"Aggregate, Seq Scan","Aggregate, Seq Scan",True
+partition_single_month,PARTITIONING,1.802,1.487,17.48,1.21,1.779,1.821,1.476,1.513,1946,1106,0,0,"Aggregate, Bitmap Heap Scan, Bitmap Index Scan","Aggregate, Bitmap Heap Scan, Bitmap Index Scan",True
+partition_all_years,PARTITIONING,13.24,8.868,33.02,1.49,13.182,13.29,8.816,12.123,1943,1943,0,0,"Aggregate, Seq Scan","Aggregate, Gather, Aggregate, Append, Seq Scan, Seq Scan, Seq Scan, Seq Scan",True

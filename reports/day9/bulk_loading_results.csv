@@ -1,0 +1,4 @@
+method,records,median_seconds,records_per_second,reconciled
+row_by_row,10000,0.479762,20843.67,True
+batch_insert,10000,0.0647,154559.11,True
+copy,10000,0.016534,604797.57,True

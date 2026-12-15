@@ -1,0 +1,14 @@
+{
+  "total_query_benchmarks": 12,
+  "improved_queries": 10,
+  "non_improved_queries": 2,
+  "all_results_equivalent": true,
+  "repetitions_per_query": 7,
+  "best_benchmark": "daily_sales_materialized_view",
+  "best_improvement_percent": 99.98,
+  "materialized_view_refresh_seconds": {
+    "mv_daily_sales": 0.241922,
+    "mv_product_sales": 0.240958
+  },
+  "duration_seconds": 10.52
+}
