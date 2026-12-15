@@ -701,6 +701,109 @@ Audit information includes:
 - Performance results are based on local benchmarks.
 - Some integration tests depend on a fixed dataset snapshot.
 
+
+## Day 8 - Pipeline Orchestration and Monitoring
+
+### Implemented Features
+
+- Centralized Python pipeline orchestrator.
+- Task dependency management.
+- Full-refresh and incremental execution modes.
+- PostgreSQL advisory locks.
+- Concurrent orchestration prevention.
+- Pipeline-level and task-level audit logging.
+- Failure propagation and dependent task skipping.
+- Stale orchestration recovery.
+- Advanced data quality validation.
+- Execution monitoring through CLI.
+
+### Verified Performance
+
+| Metric | Result |
+|---|---:|
+| Source records extracted | 1,550,922 |
+| Warehouse records | 570,795 |
+| Total staging and warehouse records | 2,121,717 |
+| Full orchestration duration | 50.094 seconds |
+| Extraction task | 1.935 seconds |
+| Transformation task | 5.192 seconds |
+| Loading task | 41.657 seconds |
+| Validation task | 1.302 seconds |
+| Incremental no-change execution | 1.299 seconds |
+| Standalone validation | 1.017 seconds |
+| Data quality checks per execution | 33 |
+| Successful quality check executions | 99 |
+| Successful orchestration runs | 3 |
+| Intentional failed runs | 1 |
+| Recovered stale test runs | 2 |
+| Day 8 tests passed | 30 |
+| Day 8 test duration | 2.11 seconds |
+| Complete test suite passed | 240 |
+| Complete test duration | 10.21 seconds |
+| Database tables | 36 |
+
+### Current Database Architecture
+
+| Schema | Tables |
+|---|---:|
+| staging | 9 |
+| warehouse | 9 |
+| incremental | 12 |
+| audit | 6 |
+| Total | 36 |
+
+### Orchestration Files
+
+- src/pipeline.py
+- src/pipeline_config.py
+- src/pipeline_monitor.py
+- src/quality_checks.py
+- sql/orchestration_setup.sql
+- tests/test_pipeline.py
+
+### Running the Orchestrator
+
+Apply the orchestration setup after completing the
+previous database and reliability setup steps.
+
+```bash
+psql -d ecommerce_dw -v ON_ERROR_STOP=1 -1 -f sql/orchestration_setup.sql
+
+python src/pipeline.py --mode full
+python src/pipeline.py --mode incremental
+python src/pipeline.py --mode validate
+python src/pipeline.py --mode status
+python src/pipeline.py --mode recover
+```
+
+### Failure Simulation
+
+```bash
+python src/pipeline.py --mode full --fail-task extract
+```
+
+The intentional failure returns a nonzero exit code.
+
+### Testing
+
+```bash
+python -m pytest tests/test_pipeline.py -v
+python -m pytest tests/ -v
+```
+
+### Engineering Limitations
+
+- Advisory locks coordinate orchestrator executions,
+  not direct execution of legacy scripts.
+- Incremental benchmark represents a no-change batch.
+- Post-load validation cannot roll back committed loads.
+- Stale-run recovery updates orchestration audit records.
+- Source changes are simulated.
+- External scheduling and alerting are not implemented.
+- Extraction and transformation perform redundant source reads.
+
+All 240 automated tests passed on December 15, 2026.
+
 ## Development Roadmap
 
 - [x] Day 1 - Environment and project setup
@@ -710,7 +813,7 @@ Audit information includes:
 - [x] Day 5 - Database loading and optimization
 - [x] Day 6 - Incremental loading and UPSERT
 - [ ] Day 7 - Idempotency and late-arriving data
-- [ ] Day 8 - Pipeline orchestration and advanced validation
+- [x] Day 8 - Pipeline orchestration and advanced validation
 - [ ] Day 9 - Advanced SQL optimization and benchmarking
 - [ ] Day 10 - Business analytics and final documentation
 

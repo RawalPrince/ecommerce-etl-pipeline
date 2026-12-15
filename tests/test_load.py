@@ -137,7 +137,7 @@ def test_schema_exists(cursor, schema):
     [
         ("staging", 9),
         ("warehouse", 9),
-        ("audit", 3)
+        ("audit", 6)
     ]
 )
 def test_schema_table_counts(
